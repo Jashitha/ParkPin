@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkPin — Zero-Tap Parking Finder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>🚗 ParkPin</h1>
+  <p class="tagline">Zero-tap parking finder. Your phone notices you parked — you don't have to remember anything.</p>
+
+  <section id="active" hidden>
+    <div class="bay" id="baySign"></div>
+    <p id="pinMeta"></p>
+    <p id="findInfo"></p>
+    <div class="row">
+      <button id="beepBtn">🔔 Beep &amp; flash</button>
+      <button id="foundBtn">✅ Found it</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Auto-detect (demo)</h2>
+    <p>Simulates the zero-tap triggers. In the native app these fire in the background.</p>
+    <div class="row">
+      <button data-auto="bluetooth-disconnect">Car Bluetooth disconnected</button>
+      <button data-auto="drive-stop">Drive stopped</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Manual backup</h2>
+    <form id="pinForm">
+      <label>Floor <input name="floor" placeholder="B2"></label>
+      <label>Row <input name="row" placeholder="F"></label>
+      <label>Slot <input name="slot" placeholder="128"></label>
+      <label>Place <input name="place" placeholder="Mall name"></label>
+      <label>Note <input name="note" placeholder="Near lift lobby"></label>
+      <button type="submit">📍 I parked here</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>History</h2>
+    <ul id="history"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
